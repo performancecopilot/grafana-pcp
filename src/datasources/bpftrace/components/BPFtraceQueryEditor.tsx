@@ -96,7 +96,8 @@ export class BPFtraceQueryEditor extends PureComponent<Props, State> {
 
     getQuery = (): BPFtraceQuery => {
         const query: BPFtraceQuery = {
-            refId: this.props.query.refId,
+            // keep Grafana-managed fields (datasource, key, ...): Explore ignores changes of queries without datasource
+            ...this.props.query,
             expr: this.state.expr,
             format: this.state.format,
             legendFormat: this.state.legendFormat,
